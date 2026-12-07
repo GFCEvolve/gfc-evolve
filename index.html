@@ -1,292 +1,281 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GFC Evolve | Claude skills and MCP tools for developers</title>
-<meta name="description" content="GFC Evolve makes Claude skills and MCP tools for developers. Digital downloads and software: a Claude Code security reviewer with an MCP starter pack, and a session briefing hook.">
-<meta name="color-scheme" content="dark">
+<title>GFC Evolve | Never miss a guest enquiry again</title>
+<meta name="description" content="An AI assistant for Western Cape guesthouses, wine farms and small businesses. It answers enquiries day and night in English and Afrikaans, takes bookings into your calendar and hands anything tricky to you.">
+<meta name="color-scheme" content="light">
 <style>
 :root{
-  --ink:#0B1020;
-  --ink-2:#10172B;
-  --panel:#141C33;
-  --line:rgba(160,175,220,.16);
-  --text:#E8ECF8;
-  --muted:#A8B2CE;
-  --indigo:#6C74F5;
-  --indigo-soft:#8E95FF;
-  --teal:#2DD4BF;
-  --coral:#FF7F6B;
-  --radius:18px;
-  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --paper:#FBF7F0;
+  --paper-2:#F3ECE0;
+  --ink:#1F2A24;
+  --muted:#5B6660;
+  --line:#E2D8C7;
+  --vine:#2F5D46;
+  --vine-dark:#22463A;
+  --wine:#7A2E3A;
+  --clay:#C8693F;
+  --radius:16px;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  margin:0;background:var(--ink);color:var(--text);
-  font-family:var(--font);font-size:1.0625rem;line-height:1.65;
-  overflow-x:hidden;
-}
-a{color:var(--indigo-soft);text-underline-offset:3px}
-a:hover{color:#fff}
-:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.65}
+a{color:var(--vine);text-underline-offset:3px}
+a:hover{color:var(--wine)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 16px;border-radius:8px;z-index:20}
 .skip:focus{left:8px}
-.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
 
-/* ambient background */
-.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--ink)}
-.bg::after{
-  content:"";position:absolute;inset:0;
-  background-image:
-    linear-gradient(var(--line) 1px,transparent 1px),
-    linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:64px 64px;
-  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 20%,#000 20%,transparent 75%);
-  mask-image:radial-gradient(ellipse 80% 60% at 50% 20%,#000 20%,transparent 75%);
-  opacity:.55;
-}
-.glow{position:absolute;border-radius:50%;filter:blur(110px);opacity:.5;will-change:transform}
-.glow.a{width:620px;height:620px;left:-160px;top:-180px;background:radial-gradient(circle,var(--indigo),transparent 68%);animation:drift 38s ease-in-out infinite alternate}
-.glow.b{width:520px;height:520px;right:-140px;top:120px;background:radial-gradient(circle,var(--teal),transparent 68%);opacity:.28;animation:drift 46s ease-in-out infinite alternate-reverse}
-.glow.c{width:380px;height:380px;left:42%;top:520px;background:radial-gradient(circle,var(--coral),transparent 68%);opacity:.14;animation:drift 52s ease-in-out infinite alternate}
-@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(60px,40px,0)}}
-
-/* header */
-header.top{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,16,32,.72);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:10;background:rgba(251,247,240,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;letter-spacing:.01em}
-.brand svg{width:26px;height:26px;flex:none}
-nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0}
-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s,background .2s}
-nav a:hover{color:#fff;background:rgba(142,149,255,.12)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--serif);font-weight:700;font-size:1.2rem}
+.brand svg{width:28px;height:28px;flex:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;align-items:center}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--ink);background:var(--paper-2)}
+nav a.navcta{background:var(--vine);color:#fff;font-weight:600}
+nav a.navcta:hover{background:var(--vine-dark);color:#fff}
 @media (max-width:760px){nav .opt{display:none}}
 
-/* hero */
-.hero{padding:clamp(72px,12vw,150px) 0 clamp(64px,9vw,110px);position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin:0 0 26px}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--teal)}
-h1{font-size:clamp(2.5rem,7.4vw,5.4rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 26px;max-width:15ch;font-weight:750}
-h1 .grad{background:linear-gradient(100deg,var(--indigo-soft),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(1.1rem,2.2vw,1.35rem);color:var(--muted);max-width:56ch;margin:0 0 38px}
-.cta{display:flex;flex-wrap:wrap;gap:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;font:inherit;font-weight:650;text-decoration:none;border:1px solid transparent;transition:transform .2s,background .2s,border-color .2s}
-.btn.primary{background:linear-gradient(135deg,var(--indigo),#5560E8);color:#fff}
-.btn.primary:hover{transform:translateY(-2px);color:#fff;background:linear-gradient(135deg,#7C84FF,#5F6AF0)}
-.btn.ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
-.btn.ghost:hover{border-color:var(--indigo-soft);color:#fff;background:rgba(142,149,255,.1)}
-.shapes{position:absolute;right:0;top:40px;width:min(44vw,460px);aspect-ratio:1;pointer-events:none;opacity:.9}
-@media (max-width:900px){.shapes{display:none}}
+.hero{padding:clamp(56px,10vw,120px) 0 clamp(48px,8vw,96px);display:grid;gap:48px;grid-template-columns:1.15fr .85fr;align-items:center}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+.eyebrow{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--wine);font-weight:700;margin:0 0 18px}
+h1{font-family:var(--serif);font-size:clamp(2.3rem,6.2vw,4.2rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 22px;font-weight:700}
+h1 em{font-style:italic;color:var(--vine)}
+.lead{font-size:clamp(1.1rem,2.1vw,1.3rem);color:var(--muted);max-width:52ch;margin:0 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font:inherit;font-weight:650;text-decoration:none;border:1.5px solid transparent;transition:transform .15s,background .15s}
+.btn.primary{background:var(--vine);color:#fff}
+.btn.primary:hover{background:var(--vine-dark);color:#fff;transform:translateY(-1px)}
+.btn.ghost{border-color:var(--ink);color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
 
-/* sections */
-section{padding:clamp(56px,8vw,104px) 0}
-.kicker{font-family:var(--mono);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin:0 0 14px}
-h2{font-size:clamp(1.85rem,4.2vw,3rem);line-height:1.1;letter-spacing:-.025em;margin:0 0 18px;font-weight:720}
-.sub{color:var(--muted);max-width:60ch;margin:0 0 44px}
-h3{font-size:1.3rem;line-height:1.25;margin:0 0 10px;letter-spacing:-.01em}
+/* the chat mock: shows what the assistant does, labelled as an example */
+.chat{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 24px 60px -30px rgba(31,42,36,.35)}
+.chat .hd{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.chat .dot{width:9px;height:9px;border-radius:50%;background:#3BA36B}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;margin:0 0 10px;font-size:.95rem;line-height:1.45}
+.msg.g{background:var(--paper-2);border-bottom-left-radius:4px}
+.msg.a{background:var(--vine);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg small{display:block;opacity:.7;font-size:.75rem;margin-top:4px}
+.chat .note{font-size:.78rem;color:var(--muted);margin:10px 0 0;text-align:center}
 
-/* products */
-.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,rgba(20,28,51,.92),rgba(16,23,43,.92));border:1px solid var(--line);border-radius:var(--radius);padding:32px;overflow:hidden;transition:border-color .25s,transform .25s}
-.card::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,var(--indigo-soft),transparent);opacity:.7}
-.card:hover{border-color:rgba(142,149,255,.5);transform:translateY(-3px)}
-.tag{align-self:flex-start;font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(45,212,191,.35);border-radius:999px;padding:4px 12px;margin-bottom:18px}
-.card p{color:var(--muted);margin:0 0 22px}
-.price{display:flex;align-items:baseline;gap:10px;margin-top:auto;margin-bottom:20px}
-.price strong{font-size:2.5rem;letter-spacing:-.03em;line-height:1}
-.price span{color:var(--muted);font-size:.95rem}
-button.btn:disabled{width:100%;background:rgba(255,255,255,.05);border:1px dashed rgba(168,178,206,.45);color:#C4CCE2;cursor:not-allowed}
+section{padding:clamp(52px,8vw,96px) 0}
+section.alt{background:var(--paper-2);border-block:1px solid var(--line)}
+.kicker{font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);font-weight:700;margin:0 0 12px}
+h2{font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.015em;margin:0 0 16px}
+.sub{color:var(--muted);max-width:62ch;margin:0 0 40px}
+h3{font-size:1.15rem;line-height:1.3;margin:0 0 8px}
 
-/* what you get */
-.feat{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));list-style:none;margin:0;padding:0}
-.feat li{border-top:1px solid var(--line);padding:22px 4px 0}
-.feat .n{font-family:var(--mono);font-size:.85rem;color:var(--indigo-soft);display:block;margin-bottom:10px}
-.feat h3{font-size:1.1rem}
-.feat p{margin:0;color:var(--muted);font-size:1rem}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.card p{margin:0;color:var(--muted)}
+.card .ic{width:40px;height:40px;border-radius:12px;background:var(--paper-2);display:grid;place-items:center;margin-bottom:14px}
+.card .ic svg{width:22px;height:22px}
 
-/* faq */
+.steps{counter-reset:s;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));list-style:none;margin:0;padding:0}
+.steps li{position:relative;padding:22px 0 0;border-top:2px solid var(--vine)}
+.steps li::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:1.6rem;color:var(--wine);display:block;margin-bottom:6px}
+.steps p{margin:0;color:var(--muted)}
+
+.prices{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.price{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column}
+.price.main{border:2px solid var(--vine)}
+.price .amt{font-family:var(--serif);font-size:2.4rem;line-height:1;margin:6px 0 4px}
+.price .per{color:var(--muted);font-size:.95rem;margin:0 0 18px}
+.price ul{margin:0 0 4px;padding-left:1.15em;color:var(--muted)}
+.price li{margin-bottom:6px}
+.offer{margin-top:22px;background:#fff;border:1.5px dashed var(--clay);border-radius:16px;padding:18px 22px;color:var(--ink)}
+.offer strong{color:var(--wine)}
+
 .faq{max-width:780px}
 details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:14px 0;font-weight:600;font-size:1.08rem}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:14px 0;font-weight:600;font-size:1.05rem}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--mono);color:var(--teal);font-size:1.4rem;line-height:1;transition:transform .2s}
+summary::after{content:"+";color:var(--vine);font-size:1.5rem;line-height:1;transition:transform .2s}
 details[open] summary::after{transform:rotate(45deg)}
-details p{margin:0 0 20px;color:var(--muted);max-width:62ch}
+details p{margin:0 0 18px;color:var(--muted);max-width:64ch}
 
-/* split panels */
-.panel{background:linear-gradient(135deg,rgba(108,116,245,.14),rgba(45,212,191,.07));border:1px solid var(--line);border-radius:24px;padding:clamp(28px,5vw,56px)}
-.panel p{color:var(--muted);max-width:62ch;margin:0 0 14px}
-.panel p:last-child{margin-bottom:0}
-.mail{display:inline-block;font-size:clamp(1.15rem,3.4vw,1.8rem);font-weight:650;letter-spacing:-.01em;word-break:break-word;margin-top:6px}
+.contact{background:var(--vine);color:#fff;border-radius:24px;padding:clamp(30px,6vw,60px)}
+.contact h2{color:#fff}
+.contact p{color:#DCE8E0;max-width:58ch}
+.contact .btn.primary{background:#fff;color:var(--vine)}
+.contact .btn.primary:hover{background:var(--paper);color:var(--vine-dark)}
+.mail{color:#fff;font-weight:600;word-break:break-word}
+.mail:hover{color:#fff}
 
-/* legal */
-.legal{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
-.legal article{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:rgba(16,23,43,.6)}
-.legal ul{margin:0;padding-left:1.2em;color:var(--muted)}
-.legal li{margin-bottom:8px}
-.legal p{color:var(--muted);margin:0 0 12px}
+.legal{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.legal article{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff}
+.legal ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:.97rem}
+.legal li{margin-bottom:7px}
 
-footer{border-top:1px solid var(--line);padding:36px 0 52px;color:var(--muted);font-size:.95rem}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:.93rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="bg" aria-hidden="true"><div class="glow a"></div><div class="glow b"></div><div class="glow c"></div></div>
 
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="GFC Evolve home">
-      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" stroke="#8E95FF" stroke-width="1.5"/><path d="M9 21 16 9l7 12" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="22" r="2" fill="#FF7F6B"/></svg>
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="9" fill="#2F5D46"/><path d="M9 20c3-7 11-7 14 0" stroke="#FBF7F0" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="11.5" r="2.4" fill="#C8693F"/></svg>
       GFC Evolve
     </a>
     <nav aria-label="Primary">
       <ul>
-        <li><a href="#products">Products</a></li>
-        <li class="opt"><a href="#get">What you get</a></li>
+        <li class="opt"><a href="#what">What it does</a></li>
+        <li class="opt"><a href="#pricing">Pricing</a></li>
         <li class="opt"><a href="#faq">FAQ</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a class="navcta" href="#contact">Book a demo</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <div class="hero" id="top">
-    <div class="wrap">
-      <svg class="shapes" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-        <circle cx="200" cy="200" r="150" stroke="#8E95FF" stroke-opacity=".35"/>
-        <circle cx="200" cy="200" r="100" stroke="#2DD4BF" stroke-opacity=".3"/>
-        <path d="M200 50 350 200 200 350 50 200Z" stroke="#8E95FF" stroke-opacity=".28"/>
-        <path d="M0 330 400 70" stroke="#2DD4BF" stroke-opacity=".25"/>
-        <circle cx="350" cy="200" r="5" fill="#FF7F6B"/>
-        <circle cx="200" cy="50" r="3" fill="#2DD4BF"/>
-        <circle cx="50" cy="200" r="3" fill="#8E95FF"/>
-      </svg>
-      <p class="eyebrow">Digital downloads for developers</p>
-      <h1>Claude skills and MCP tools, <span class="grad">built to ship.</span></h1>
-      <p class="lead">GFC Evolve makes focused software for developers who work with Claude: skills, hooks and MCP tools you download once and run in your own environment.</p>
+  <div class="wrap hero" id="top">
+    <div>
+      <p class="eyebrow">For Western Cape guesthouses, wine farms and small businesses</p>
+      <h1>Never miss a guest enquiry <em>again.</em></h1>
+      <p class="lead">An AI assistant that answers your enquiries day and night, in English and Afrikaans. It knows your rooms, rates and tasting times, takes bookings into your calendar and passes anything tricky to you.</p>
       <div class="cta">
-        <a class="btn primary" href="#products">See the products</a>
-        <a class="btn ghost" href="#faq">Read the FAQ</a>
+        <a class="btn primary" href="#contact">Book a free 15-minute demo</a>
+        <a class="btn ghost" href="#what">See what it does</a>
       </div>
+    </div>
+    <div class="chat" role="img" aria-label="Example conversation between a guest and the assistant at 22:47">
+      <div class="hd"><span class="dot"></span>Your website, 22:47</div>
+      <p class="msg g">Hi! Do you allow dogs? We'd like to come 14–16 Feb, 2 adults.<small>Guest</small></p>
+      <p class="msg a">Hi! Yes, well-behaved dogs are welcome in our two garden cottages (R150 a night). Both are free from 14 to 16 Feb at R1,450 a night including breakfast. Shall I reserve one for you?<small>Assistant</small></p>
+      <p class="msg g">Yes please, the one with the braai.<small>Guest</small></p>
+      <p class="msg a">Done: Garden Cottage 2 is held for you. I've emailed you the details and let the owner know.<small>Assistant</small></p>
+      <p class="note">An example conversation. Your assistant uses your own information and rules.</p>
     </div>
   </div>
 
-  <section id="products" aria-labelledby="products-h">
+  <section class="alt" id="problem" aria-labelledby="problem-h">
     <div class="wrap">
-      <p class="kicker">Products</p>
-      <h2 id="products-h">Two tools, one clear job each.</h2>
-      <p class="sub">Both are digital downloads and software. Neither is a service or consulting engagement.</p>
+      <p class="kicker">The problem</p>
+      <h2 id="problem-h">Guests book with whoever answers first.</h2>
+      <p class="sub">Most enquiries arrive in the evening, over weekends or while you're busy with guests. By the time you reply the next morning, many have already booked somewhere else. Most of those questions are the same ones: prices, availability, directions, pets, children, tasting times.</p>
+    </div>
+  </section>
+
+  <section id="what" aria-labelledby="what-h">
+    <div class="wrap">
+      <p class="kicker">What it does</p>
+      <h2 id="what-h">Your front desk, open all night.</h2>
+      <p class="sub">The assistant sits on your website and in your email. It learns from your own information, follows your rules, and you can see everything it says.</p>
       <div class="grid">
-        <article class="card">
-          <span class="tag">Digital download</span>
-          <h3>Claude Code Security Reviewer + MCP Starter Pack</h3>
-          <p>A Claude Code security review skill paired with a starter pack for building and wiring up your own MCP tools. Software you install and run locally.</p>
-          <div class="price"><strong>$19</strong><span>one-time, digital download</span></div>
-          <button class="btn" type="button" disabled>Coming soon</button>
-        </article>
-        <article class="card">
-          <span class="tag">Digital download</span>
-          <h3>Session Briefing Hook</h3>
-          <p>A Claude Code hook that briefs each new session on where you left off, so you spend less time re-explaining your project. Software you install and run locally.</p>
-          <div class="price"><strong>$9</strong><span>one-time, digital download</span></div>
-          <button class="btn" type="button" disabled>Coming soon</button>
-        </article>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2F5D46" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h3>Answers in minutes</h3><p>Rates, availability, directions, pets, children, wheelchair access, tasting times: answered at any hour, in English or Afrikaans.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2F5D46" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Takes bookings</h3><p>Rooms, tastings, cellar tours and events go straight into your calendar, or the guest is sent to your existing booking system.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2F5D46" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></svg></div><h3>Follows up</h3><p>Sends confirmations and reminders, and asks guests for a review after their visit.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2F5D46" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><h3>Hands over to you</h3><p>Group bookings, complaints, special requests: anything outside its rules comes to you straight away, with the full conversation.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="get" aria-labelledby="get-h">
+  <section class="alt" id="how" aria-labelledby="how-h">
     <div class="wrap">
-      <p class="kicker">What you get</p>
-      <h2 id="get-h">Software you own and can read.</h2>
-      <p class="sub">Every product is delivered as files you keep. No account, no subscription, nothing hosted by us.</p>
-      <ul class="feat">
-        <li><span class="n">01</span><h3>A digital download</h3><p>The product files, packaged for download after checkout.</p></li>
-        <li><span class="n">02</span><h3>Readable source</h3><p>Plain files you can inspect, adapt and fit to your own workflow.</p></li>
-        <li><span class="n">03</span><h3>Setup notes</h3><p>Short instructions for installing and using each product with Claude.</p></li>
-        <li><span class="n">04</span><h3>Runs on your machine</h3><p>Everything runs locally in your environment. We never see your code.</p></li>
-      </ul>
+      <p class="kicker">How it works</p>
+      <h2 id="how-h">Live in about a week. No tech skills needed.</h2>
+      <ol class="steps">
+        <li><h3>A 30-minute chat</h3><p>We go through your rooms or tastings, prices, rules and the questions guests ask most.</p></li>
+        <li><h3>We set it up</h3><p>We build your assistant, connect your calendar and email, and add it to your website.</p></li>
+        <li><h3>You check it, then switch it on</h3><p>You try it yourself first. Nothing goes live until you're happy with how it answers.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section id="faq" aria-labelledby="faq-h">
+  <section id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <p class="kicker">Pricing</p>
+      <h2 id="pricing-h">Clear prices in rand. No long contracts.</h2>
+      <p class="sub">A once-off setup, then a monthly fee for hosting, updates and support. Cancel any month.</p>
+      <div class="prices">
+        <div class="price main">
+          <h3>Setup</h3>
+          <p class="amt">from R9,500</p>
+          <p class="per">once-off</p>
+          <ul>
+            <li>Your assistant, trained on your information</li>
+            <li>Website chat and email replies</li>
+            <li>Calendar bookings and confirmations</li>
+            <li>A handover to you for anything tricky</li>
+          </ul>
+        </div>
+        <div class="price">
+          <h3>Monthly</h3>
+          <p class="amt">from R1,500</p>
+          <p class="per">per month</p>
+          <ul>
+            <li>Hosting and normal message volume</li>
+            <li>Updates when your prices or rules change</li>
+            <li>A short monthly report: questions asked, bookings made</li>
+            <li>Support by email and WhatsApp</li>
+          </ul>
+        </div>
+      </div>
+      <p class="offer"><strong>Founding clients:</strong> the first two businesses get 40% off the setup in return for honest feedback and permission to mention them here.</p>
+    </div>
+  </section>
+
+  <section class="alt" id="faq" aria-labelledby="faq-h">
     <div class="wrap">
       <p class="kicker">FAQ</p>
-      <h2 id="faq-h">Questions, answered.</h2>
+      <h2 id="faq-h">Good questions.</h2>
       <div class="faq">
-        <details>
-          <summary>How do I receive my purchase?</summary>
-          <p>A download link is provided after checkout.</p>
-        </details>
-        <details>
-          <summary>Are these services?</summary>
-          <p>No. Both products are digital downloads and software. There is no consulting or ongoing service attached.</p>
-        </details>
-        <details>
-          <summary>When can I buy?</summary>
-          <p>Both products are marked Coming soon. Purchase buttons will be enabled when they are ready to download.</p>
-        </details>
-        <details>
-          <summary>What do you need from me?</summary>
-          <p>Only the email address required to deliver your download.</p>
-        </details>
-        <details>
-          <summary>Can I get a refund?</summary>
-          <p>Yes. Full refund within 14 days, no reason needed. See the Refunds section below.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <section id="refunds" aria-labelledby="refunds-h">
-    <div class="wrap">
-      <div class="panel">
-        <p class="kicker">Refunds</p>
-        <h2 id="refunds-h">14 days, no reason needed.</h2>
-        <p>If a product is not right for you, ask for a full refund within 14 days of purchase. You do not have to explain why. Email us at the address in the Contact section and we will process it.</p>
+        <details><summary>Does it replace my booking system?</summary><p>No. It works alongside NightsBridge, Booking.com, Dineplan and the rest. It can send guests to your booking page, or take simple bookings into your calendar.</p></details>
+        <details><summary>What if it doesn't know the answer?</summary><p>It says so politely, takes the guest's details and passes the question to you. It never makes up prices or availability: it only uses the information you give it.</p></details>
+        <details><summary>Will it sound like a robot?</summary><p>It writes in a friendly, natural tone that we agree with you, and it says clearly that it is an assistant. You can read every conversation.</p></details>
+        <details><summary>Does it speak Afrikaans?</summary><p>Yes. It replies in the language the guest writes in, including English and Afrikaans.</p></details>
+        <details><summary>What about my guests' personal information?</summary><p>We handle it in line with POPIA: it is used only to answer and book, it's never sold or shared, and we delete it on request.</p></details>
+        <details><summary>What does the monthly fee cover?</summary><p>Hosting, the AI usage for a normal month of enquiries, updates and support. We agree a fair message limit up front, so there are no surprise bills.</p></details>
+        <details><summary>Can I cancel?</summary><p>Yes, any month, with no penalty.</p></details>
       </div>
     </div>
   </section>
 
   <section id="contact" aria-labelledby="contact-h">
     <div class="wrap">
-      <p class="kicker">Contact</p>
-      <h2 id="contact-h">Talk to a person.</h2>
-      <p class="sub">Questions, refund requests or delivery problems: write to us.</p>
-      <a class="mail" href="mailto:gfcevolve@gmail.com">gfcevolve@gmail.com</a>
+      <div class="contact">
+        <p class="kicker" style="color:#F2C9A8">Free demo</p>
+        <h2 id="contact-h">See it answer your own guests' questions.</h2>
+        <p>Send us your website address and we'll show you, in a free 15-minute demo, how the assistant would answer your guests. No obligation.</p>
+        <p><a class="btn primary" href="mailto:gfcevolve@gmail.com?subject=Demo%20request&amp;body=Business%20name%3A%0AWebsite%3A%0ABest%20time%20to%20call%3A%0A">Email for a demo</a></p>
+        <p>Or write to <a class="mail" href="mailto:gfcevolve@gmail.com">gfcevolve@gmail.com</a></p>
+      </div>
     </div>
   </section>
 
   <section id="legal" aria-labelledby="legal-h">
     <div class="wrap">
       <p class="kicker">Legal</p>
-      <h2 id="legal-h">Terms and Privacy.</h2>
+      <h2 id="legal-h">Terms and privacy.</h2>
       <div class="legal">
-        <article id="terms" aria-labelledby="terms-h">
+        <article aria-labelledby="terms-h">
           <h3 id="terms-h">Terms</h3>
           <ul>
-            <li>GFC Evolve sells digital downloads and software. We do not sell services or consulting.</li>
-            <li>A purchase gives you a licence to use the software for your own work. Please do not resell or redistribute the files.</li>
-            <li>Refunds: full refund within 14 days of purchase, no reason needed.</li>
-            <li>Software is provided as is. You are responsible for reviewing it and testing it in your own environment before relying on it.</li>
-            <li>Questions about these terms: gfcevolve@gmail.com.</li>
+            <li>GFC Evolve sets up and runs AI assistants for businesses. Each client's scope, price and message limit are agreed in writing before work starts.</li>
+            <li>Setup fees are payable before go-live. Monthly fees are billed in advance and can be cancelled any month.</li>
+            <li>The assistant answers from the information the business provides. The business stays responsible for its prices, availability and policies.</li>
+            <li>Questions: gfcevolve@gmail.com.</li>
           </ul>
         </article>
-        <article id="privacy" aria-labelledby="privacy-h">
-          <h3 id="privacy-h">Privacy</h3>
-          <p>This site uses no cookies and no trackers.</p>
+        <article aria-labelledby="privacy-h">
+          <h3 id="privacy-h">Privacy (POPIA)</h3>
           <ul>
-            <li>The only personal information we need is your email address, used to deliver your download and to answer your messages.</li>
-            <li>We do not sell or share your email address.</li>
-            <li>To have your email address deleted, write to gfcevolve@gmail.com.</li>
+            <li>This website uses no cookies and no trackers.</li>
+            <li>When you email us, we use your details only to reply to you.</li>
+            <li>For clients, guest information is processed only to answer enquiries and make bookings, and is never sold or shared.</li>
+            <li>To see or delete your information, write to gfcevolve@gmail.com.</li>
           </ul>
         </article>
       </div>
@@ -296,8 +285,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 52px;color:var(--muted);f
 
 <footer>
   <div class="wrap foot">
-    <span>&copy; GFC Evolve</span>
-    <span>Claude skills and MCP tools for developers. Digital downloads and software.</span>
+    <span>&copy; GFC Evolve, Western Cape, South Africa</span>
+    <span>AI assistants for guesthouses, wine farms and small businesses</span>
   </div>
 </footer>
 </body>
