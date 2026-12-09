@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the assistant | GFC Evolve demo</title>
+<meta name="description" content="Try the GFC Evolve guest assistant on a made-up wine-farm guesthouse: ask about rooms, tastings and directions, or book a stay.">
+<meta name="color-scheme" content="light">
+<style>
+:root{--paper:#FBF7F0;--paper-2:#F3ECE0;--ink:#1F2A24;--muted:#5B6660;--line:#E2D8C7;--vine:#2F5D46;--vine-dark:#22463A;--wine:#7A2E3A;--clay:#C8693F;
+--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1rem;line-height:1.55}
+a{color:var(--vine)}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1080px,100% - 24px);margin-inline:auto}
+header{border-bottom:1px solid var(--line);background:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:12px}
+.brand{font-family:var(--serif);font-weight:700;color:var(--ink);text-decoration:none}
+.back{font-size:.92rem}
+.intro{padding:22px 0 8px}
+.intro h1{font-family:var(--serif);font-size:clamp(1.5rem,4.5vw,2.2rem);margin:0 0 6px;line-height:1.15}
+.intro p{margin:0;color:var(--muted);max-width:64ch}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--wine);background:#fff;border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.layout{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;padding:16px 0 40px}
+@media (max-width:860px){.layout{grid-template-columns:1fr}}
+.chat{background:#fff;border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;height:min(640px,78vh);box-shadow:0 20px 50px -32px rgba(31,42,36,.4)}
+.chd{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-weight:700}
+.chd b{display:block;font-size:.98rem}
+.chd span{font-size:.8rem;color:var(--muted)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3BA36B;margin-right:5px}
+.log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-line;font-size:.95rem}
+.m.bot{background:var(--paper-2);border-bottom-left-radius:4px}
+.m.me{background:var(--vine);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.m a{color:inherit;font-weight:600}
+.m.typing{color:var(--muted);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.chips button{font:inherit;font-size:.86rem;min-height:38px;padding:0 12px;border-radius:99px;border:1.5px solid var(--vine);background:#fff;color:var(--vine);cursor:pointer}
+.chips button:hover{background:var(--vine);color:#fff}
+form.send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+form.send input{flex:1;min-width:0;font:inherit;font-size:16px;padding:0 14px;min-height:46px;border:1.5px solid var(--line);border-radius:12px}
+form.send button{font:inherit;font-weight:650;min-height:46px;padding:0 18px;border:0;border-radius:12px;background:var(--vine);color:#fff;cursor:pointer}
+aside{display:flex;flex-direction:column;gap:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.panel h2{font-size:1rem;margin:0 0 4px}
+.panel p{margin:0 0 8px;color:var(--muted);font-size:.9rem}
+.panel ul{margin:0;padding-left:1.1em;font-size:.9rem;color:var(--muted)}
+.feed{list-style:none;padding:0!important;display:flex;flex-direction:column;gap:8px}
+.feed li{border-left:3px solid var(--clay);background:var(--paper);padding:8px 10px;border-radius:6px;color:var(--ink)}
+.feed li small{display:block;color:var(--muted)}
+.feed .empty{border-left-color:var(--line);color:var(--muted)}
+.cta{background:var(--vine);color:#fff;border-radius:16px;padding:18px}
+.cta p{color:#DCE8E0;margin:0 0 10px;font-size:.92rem}
+.cta a{display:inline-flex;min-height:44px;align-items:center;padding:0 16px;border-radius:10px;background:#fff;color:var(--vine);font-weight:650;text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../">GFC Evolve</a>
+  <a class="back" href="../">Back to the main site</a>
+</div></header>
+
+<main class="wrap">
+  <div class="intro">
+    <span class="tag">Live demo · made-up guesthouse</span>
+    <h1>Try it as if you were a guest.</h1>
+    <p>This is the assistant for <b>Fynbosrand Cottages</b>, a made-up wine-farm guesthouse. Ask about rooms, prices, wine tasting, dogs or directions, or book a stay. Afrikaans works too. Nothing you type here is sent or stored.</p>
+  </div>
+
+  <div class="layout">
+    <section class="chat" aria-label="Chat with the Fynbosrand Cottages assistant">
+      <div class="chd">
+        <div class="av" aria-hidden="true">F</div>
+        <div><b>Fynbosrand Cottages</b><span><span class="dot"></span>Replies instantly, day and night</span></div>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="send" id="send">
+        <label for="q" class="sr" style="position:absolute;left:-999px">Your message</label>
+        <input id="q" autocomplete="off" placeholder="Type a question…">
+        <button>Send</button>
+      </form>
+    </section>
+
+    <aside>
+      <div class="panel">
+        <h2>What the owner sees</h2>
+        <p>Bookings and anything the assistant can't handle arrive here, and by email or SMS.</p>
+        <ul class="feed" id="feed"><li class="empty">Nothing yet. Try booking a stay, or ask about a wedding.</li></ul>
+      </div>
+      <div class="panel">
+        <h2>Things to try</h2>
+        <ul>
+          <li>"Do you allow dogs?"</li>
+          <li>"What time is wine tasting on Saturday?"</li>
+          <li>"Ek wil graag 'n kamer bespreek"</li>
+          <li>"Can we host a wedding for 80 people?"</li>
+        </ul>
+      </div>
+      <div class="cta">
+        <p>Your own assistant would know your rooms, rates and rules, and answer in your tone.</p>
+        <a href="../#contact">Get one for your business</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script>
+// Scripted on purpose: the public demo makes no paid AI calls, so it costs nothing to run.
+const $ = s => document.querySelector(s);
+const log = $("#log"), chips = $("#chips"), feed = $("#feed"), q = $("#q");
+let lang = "en";      // switches to "af" when the guest writes Afrikaans
+let flow = null;      // the booking conversation, when one is under way
+
+const AF_WORDS = /\b(ek|jy|julle|wil|graag|kamer|bespreek|hoeveel|kos|honde?|wanneer|waar|dankie|asseblief|goeie|môre|more|middag|naand|wyn|proe|ontbyt|nag|nagte|kinders|ons)\b/i;
+
+const KB = [
+  {id:"tasting", re:/tast|wine|wyn|proe|cellar|kelder/i,
+   en:"Wine tasting is in the cellar Tuesday to Sunday, 10:00–16:30 (Sundays until 15:00). A tasting of 5 wines is R90, free for staying guests. Groups of 8 or more, please book ahead.",
+   af:"Wynproe is in die kelder Dinsdag tot Sondag, 10:00–16:30 (Sondae tot 15:00). 'n Proe van 5 wyne kos R90, gratis vir gaste wat hier bly. Groepe van 8 of meer, bespreek asseblief vooraf."},
+  {id:"dogs", re:/dog|pet|hond|troeteldier/i,
+   en:"Well-behaved dogs are welcome in Garden Cottage 1 and 2 (R150 a night per dog). They need to be on a lead near the cellar and the vineyards.",
+   af:"Goedgemanierde honde is welkom in Tuinhuisie 1 en 2 (R150 per nag per hond). Hulle moet aan 'n leiband wees naby die kelder en die wingerde."},
+  {id:"kids", re:/child|kid|baby|toddler|\bcot\b|kinders|baba/i,
+   en:"Children are welcome in the Family Cottage. Under-2s stay free and we can put in a cot. The pool isn't fenced, so little ones need an adult nearby.",
+   af:"Kinders is welkom in die Gesinshuisie. Kinders onder 2 bly gratis en ons kan 'n kot insit. Die swembad is nie omhein nie, so kleintjies moet 'n grootmens by hulle hê."},
+  {id:"cancel", re:/cancel|refund|kanselle|terugbetal/i,
+   en:"Free cancellation up to 7 days before arrival. Inside 7 days we keep 50% of the stay. If something has gone wrong with a booking, I can pass you straight to the owner.",
+   af:"Gratis kansellasie tot 7 dae voor aankoms. Binne 7 dae hou ons 50% van die verblyf. As iets met 'n bespreking verkeerd geloop het, kan ek jou dadelik na die eienaar verwys."},
+  {id:"breakfast", re:/breakfast|food|restaurant|eat|dinner|ontbyt|aandete/i,
+   en:"Breakfast is served on the stoep from 07:30 to 10:00. We don't do dinners, but there are 3 restaurants within 10 minutes, and each cottage has a braai.",
+   af:"Ontbyt word van 07:30 tot 10:00 op die stoep bedien. Ons bedien nie aandete nie, maar daar is 3 restaurante binne 10 minute, en elke huisie het 'n braai."},
+  {id:"checkin", re:/check.?in|check.?out|arriv|time|inklok|uitklok|aankom|laat/i,
+   en:"Check-in is from 14:00 and check-out by 10:00. Arriving after 19:00? No problem: we'll leave the key in a lockbox and send you the code.",
+   af:"Inklok is vanaf 14:00 en uitklok teen 10:00. Kom jy na 19:00 aan? Geen probleem nie: ons los die sleutel in 'n sleutelkassie en stuur vir jou die kode."},
+  {id:"where", re:/where|direction|address|how (do|to) get|far|waar|rigting|adres|ver/i,
+   en:"We're a made-up farm for this demo, but your assistant would give your real address, a Google Maps pin and tips like \"the last 3 km is gravel, fine for any car\".",
+   af:"Ons is 'n versinde plaas vir hierdie demo, maar jou assistent sal jou regte adres, 'n Google Maps-speld en wenke gee soos \"die laaste 3 km is grondpad, maar enige motor kom deur\"."},
+  {id:"rooms", re:/room|cottage|price|rate|cost|how much|accommodation|kamer|huisie|prys|kos|tarief/i,
+   en:"We have 4 cottages:\n• Garden Cottage 1 and 2 (sleep 2, braai, dog-friendly): R1,450 a night\n• Vineyard Suite (sleeps 2, bath with a view): R1,850 a night\n• Family Cottage (sleeps 4, two bedrooms): R2,400 a night\nAll rates include breakfast. Would you like to check dates?",
+   af:"Ons het 4 huisies:\n• Tuinhuisie 1 en 2 (slaap 2, braai, honde welkom): R1 450 per nag\n• Wingerdsuite (slaap 2, bad met 'n uitsig): R1 850 per nag\n• Gesinshuisie (slaap 4, twee slaapkamers): R2 400 per nag\nOntbyt is ingesluit. Wil jy datums nagaan?"},
+];
+const HANDOFF = /wedding|event|function|conference|complain|unhappy|broken|manager|owner|person|human|troue|funksie|kla|eienaar|mens/i;
+const BOOK = /book|reserv|availab|stay|bespreek|beskikbaar|bly/i;
+const HELLO = /^(hi|hello|hey|good (morning|afternoon|evening)|hallo|goeie|môre|more)\b/i;
+const THANKS = /thank|thanks|dankie/i;
+
+const T = {
+  hello:{en:"Hi, welcome to Fynbosrand Cottages! I can help with rooms, prices, wine tasting, dogs, directions, or book a stay for you. What would you like to know?",
+         af:"Hallo, welkom by Fynbosrand Cottages! Ek kan help met kamers, pryse, wynproe, honde of rigtings, of 'n verblyf vir jou bespreek. Waarmee kan ek help?"},
+  fallback:{en:"I'm not sure about that one, so I've passed your question to Annelie, the owner. She usually replies within 2 hours. Anything else I can help with meanwhile?",
+            af:"Ek is nie seker daaroor nie, so ek het jou vraag aan Annelie, die eienaar, gestuur. Sy antwoord gewoonlik binne 2 uur. Kan ek intussen met iets anders help?"},
+  handoff:{en:"That's one for Annelie, the owner, so she can give you a proper answer. I've sent her your question and she'll reply today. Would you like to leave a phone number or email for her? (In the demo you can type anything.)",
+           af:"Dit is een vir Annelie, die eienaar, sodat sy jou 'n behoorlike antwoord kan gee. Ek het jou vraag aan haar gestuur en sy antwoord vandag. Wil jy 'n foonnommer of e-pos vir haar los? (In die demo kan jy enigiets tik.)"},
+  thanks:{en:"My pleasure! Enjoy the rest of your day.", af:"Plesier! Geniet die res van jou dag."},
+};
+const CHIPS = {en:["Rooms and prices","Wine tasting","Do you allow dogs?","Book a stay","Talk to the owner"],
+               af:["Kamers en pryse","Wynproe","Is honde welkom?","Bespreek 'n verblyf","Praat met die eienaar"]};
+const ROOMS = [["Garden Cottage 1",1450],["Garden Cottage 2",1450],["Vineyard Suite",1850],["Family Cottage",2400]];
+
+function say(text, who="bot"){
+  const p = document.createElement("div");
+  p.className = "m " + who;
+  if (who === "bot") p.innerHTML = text; else p.textContent = text;
+  log.appendChild(p); log.scrollTop = log.scrollHeight;
+}
+function bot(text, then){
+  const t = document.createElement("div");
+  t.className = "m bot typing"; t.textContent = lang === "af" ? "tik…" : "typing…";
+  log.appendChild(t); log.scrollTop = log.scrollHeight;
+  setTimeout(() => { t.remove(); say(text); then && then(); }, 450 + Math.min(text.length * 4, 900));
+}
+function setChips(list){
+  chips.innerHTML = "";
+  (list || CHIPS[lang]).forEach(c => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = c;
+    b.onclick = () => handle(c); chips.appendChild(b);
+  });
+}
+function notify(title, detail){
+  const empty = feed.querySelector(".empty"); if (empty) empty.remove();
+  const li = document.createElement("li");
+  const now = new Date().toLocaleTimeString("en-ZA",{hour:"2-digit",minute:"2-digit"});
+  li.innerHTML = "<b></b><small></small>";
+  li.querySelector("b").textContent = title;
+  li.querySelector("small").textContent = now + " · " + detail;
+  feed.prepend(li);
+}
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L = (en, af) => lang === "af" ? af : en;
+
+function parseDate(s){
+  const months = {jan:0,feb:1,mar:2,apr:3,may:4,mei:4,jun:5,jul:6,aug:7,sep:8,oct:9,okt:9,nov:10,dec:11,des:11};
+  let m = s.match(/(\d{1,2})\s*([a-z]{3})/i) || null, d, mo;
+  if (m && m[2].toLowerCase() in months){ d = +m[1]; mo = months[m[2].toLowerCase()]; }
+  else if ((m = s.match(/(\d{1,2})[\/.-](\d{1,2})/))){ d = +m[1]; mo = +m[2] - 1; }
+  else if ((m = s.match(/(\d{4})-(\d{2})-(\d{2})/))) return new Date(+m[1], +m[2]-1, +m[3]);
+  else return null;
+  const now = new Date(), dt = new Date(now.getFullYear(), mo, d);
+  if (dt < new Date(now.getFullYear(), now.getMonth(), now.getDate())) dt.setFullYear(dt.getFullYear() + 1);
+  return isNaN(dt) ? null : dt;
+}
+const ymd = d => d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+const DAYS = {en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], af:["So","Ma","Di","Wo","Do","Vr","Sa"]};
+const MONTHS = {en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], af:["Jan","Feb","Mrt","Apr","Mei","Jun","Jul","Aug","Sep","Okt","Nov","Des"]};
+const nice = d => `${DAYS[lang][d.getDay()]} ${d.getDate()} ${MONTHS[lang][d.getMonth()]}`;
+
+// guests may use the Afrikaans room names
+const roomText = t => t.replace(/wingerd/i, "Vineyard ").replace(/tuin/i, "Garden ").replace(/gesin/i, "Family ");
+
+function bookingStep(text){
+  const f = flow;
+  if (/^(cancel|stop|never ?mind|kanselleer)$/i.test(text.trim())){ flow = null; return bot(L("No problem, I've cancelled that. Anything else?","Geen probleem nie, ek het dit gekanselleer. Iets anders?"), () => setChips()); }
+  if (f.step === "date"){
+    const d = parseDate(text);
+    if (!d) return bot(L("Which date would you arrive? For example \"14 Feb\" or \"14/02\".","Op watter datum kom jy aan? Byvoorbeeld \"14 Feb\" of \"14/02\"."));
+    f.from = d; f.step = "nights";
+    return bot(L(`Arriving ${nice(d)}. How many nights?`,`Aankoms ${nice(d)}. Hoeveel nagte?`), () => setChips(["1","2","3","4"]));
+  }
+  if (f.step === "nights"){
+    const n = parseInt(text, 10);
+    if (!(n >= 1 && n <= 14)) return bot(L("How many nights, between 1 and 14?","Hoeveel nagte, tussen 1 en 14?"));
+    f.nights = n; f.step = "room";
+    f.to = new Date(f.from); f.to.setDate(f.to.getDate() + n);
+    // pretend one cottage is taken on most dates, so the guest sees it check availability
+    const taken = f.from.getDate() % 4;
+    f.free = ROOMS.filter((_, i) => i !== taken);
+    return bot(L(`Good news, these are free from ${nice(f.from)} to ${nice(f.to)}:`,`Goeie nuus, hierdie is beskikbaar van ${nice(f.from)} tot ${nice(f.to)}:`) + "\n" +
+      f.free.map(r => `• ${r[0]}: R${(r[1]*n).toLocaleString("en-ZA")} ${L("for","vir")} ${n} ${L(n>1?"nights":"night", n>1?"nagte":"nag")}`).join("\n") +
+      "\n" + L("Which one would you like?","Watter een wil jy hê?"), () => setChips(f.free.map(r => r[0])));
+  }
+  if (f.step === "room"){
+    text = roomText(text);
+    const r = f.free.find(r => text.toLowerCase().includes(r[0].toLowerCase()) || (/\d/.test(text) && r[0].includes(text.match(/\d/)[0])) || (/suite/i.test(text) && /Suite/.test(r[0])) || (/famil|gesin/i.test(text) && /Family/.test(r[0])));
+    if (!r){
+      const gone = ROOMS.find(x => !f.free.includes(x) && text.toLowerCase().includes(x[0].toLowerCase().split(" ")[0]));
+      return bot(gone ? L(`Sorry, the ${gone[0]} is already booked those nights. Would one of these suit you?`,`Jammer, die ${gone[0]} is reeds daardie nagte bespreek. Sal een van hierdie werk?`)
+                      : L("Which cottage? Tap one of the options below.","Watter huisie? Tik een van die opsies hieronder."), () => setChips(f.free.map(r => r[0])));
+    }
+    f.room = r; f.step = "name"; setChips([]);
+    return bot(L("Lovely choice. What name should I put the booking under?","Mooi keuse. Op watter naam moet ek die bespreking sit?"));
+  }
+  if (f.step === "name"){
+    f.name = text.trim().slice(0, 60) || "Guest"; f.step = "done";
+    const total = f.room[1] * f.nights;
+    const cal = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent("Stay at Fynbosrand Cottages (demo)") +
+      "&dates=" + ymd(f.from) + "/" + ymd(f.to) +
+      "&details=" + encodeURIComponent(`${f.room[0]}, ${f.nights} night(s), R${total.toLocaleString("en-ZA")} incl. breakfast. Demo booking, not real.`);
+    notify(L("New booking","Nuwe bespreking"), `${f.name}: ${f.room[0]}, ${nice(f.from)}, ${f.nights} ${L("night(s)","nag(te)")}, R${total.toLocaleString("en-ZA")}`);
+    flow = null;
+    return bot(L(
+      `All done, ${esc(f.name)}! ${f.room[0]} is booked from ${nice(f.from)} to ${nice(f.to)}, R${total.toLocaleString("en-ZA")} including breakfast.\n\nA real assistant would now email you a confirmation and put it in the owner's calendar. <a href="${cal}" target="_blank" rel="noopener">Add it to your Google Calendar</a>.`,
+      `Klaar, ${esc(f.name)}! ${f.room[0]} is bespreek van ${nice(f.from)} tot ${nice(f.to)}, R${total.toLocaleString("en-ZA")} met ontbyt ingesluit.\n\n'n Regte assistent sou jou nou 'n bevestiging e-pos en dit in die eienaar se kalender sit. <a href="${cal}" target="_blank" rel="noopener">Voeg dit by jou Google Kalender</a>.`),
+      () => setChips());
+  }
+}
+
+function handle(text){
+  text = text.trim(); if (!text) return;
+  say(text, "me"); q.value = "";
+  if (AF_WORDS.test(text)) lang = "af"; else if (/\b(the|you|do|is|what|can|we|i)\b/i.test(text)) lang = "en";
+  // a guest can still ask something else halfway through a booking
+  if (flow && HANDOFF.test(text)) flow = null;
+  if (flow && !(flow.step === "name") && !parseDate(text) && !/^\d+$/.test(text) && !ROOMS.some(r => roomText(text).toLowerCase().includes(r[0].split(" ")[0].toLowerCase()))){
+    const k = KB.find(k => k.re.test(text));
+    if (k) return bot(k[lang] + "\n\n" + L("Shall we carry on with your booking?","Sal ons aangaan met jou bespreking?"));
+  }
+  if (flow) return bookingStep(text);
+  if (HANDOFF.test(text)){ notify(L("Needs you","Het jou nodig"), `"${text.slice(0,80)}"`); return bot(T.handoff[lang], () => setChips()); }
+  if (BOOK.test(text)){ flow = {step:"date"}; setChips([]); return bot(L("Happy to help you book. Which date would you arrive? For example \"14 Feb\".","Ek help graag met 'n bespreking. Op watter datum kom jy aan? Byvoorbeeld \"14 Feb\".")); }
+  const hit = KB.find(k => k.re.test(text));
+  if (hit) return bot(hit[lang], () => setChips());
+  if (HELLO.test(text)) return bot(T.hello[lang], () => setChips());
+  if (THANKS.test(text)) return bot(T.thanks[lang]);
+  notify(L("Question for you","Vraag vir jou"), `"${text.slice(0,80)}"`);
+  bot(T.fallback[lang], () => setChips());
+}
+
+$("#send").addEventListener("submit", e => { e.preventDefault(); handle(q.value); });
+bot(T.hello.en, () => setChips());
+</script>
+</body>
+</html>
